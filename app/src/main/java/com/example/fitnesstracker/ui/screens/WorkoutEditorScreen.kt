@@ -1,0 +1,13 @@
+package com.example.fitnesstracker.ui.screens
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.fitnesstracker.data.local.WorkoutEntity
+import com.example.fitnesstracker.ui.viewmodel.FitnessViewModel
+private val workoutTypes = listOf("Walking", "Running", "Cycling", "Gym", "Yoga", "Swimming", "Football", "Cricket", "Basketball", "Skipping", "Custom Workout")
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable fun WorkoutEditorScreen(vm: FitnessViewModel, back: () -> Unit) { var name by remember { mutableStateOf("") }; var type by remember { mutableStateOf("Walking") }; var duration by remember { mutableStateOf("") }; var calories by remember { mutableStateOf("") }; var distance by remember { mutableStateOf("") }; var notes by remember { mutableStateOf("") }; var menu by remember { mutableStateOf(false) }; Scaffold(topBar = { TopAppBar(title = { Text("Add workout") }, navigationIcon = { IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }) }) { p -> Column(Modifier.padding(p).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Workout name") }); ExposedDropdownMenuBox(menu, { menu = !menu }) { OutlinedTextField(type, {}, Modifier.menuAnchor().fillMaxWidth(), readOnly = true, label = { Text("Workout type") }, trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(menu) }); ExposedDropdownMenu(menu, { menu = false }) { workoutTypes.forEach { DropdownMenuItem({ Text(it) }, { type = it; menu = false }) } } }; Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { OutlinedTextField(duration, { duration = it }, Modifier.weight(1f), label = { Text("Minutes") }); OutlinedTextField(calories, { calories = it }, Modifier.weight(1f), label = { Text("Calories") }) }; OutlinedTextField(distance, { distance = it }, Modifier.fillMaxWidth(), label = { Text("Distance (km)") }); OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth(), label = { Text("Notes") }, minLines = 3); Button(onClick = { vm.workout(WorkoutEntity(name = name.ifBlank { type }, type = type, durationMinutes = duration.toIntOrNull() ?: 0, calories = calories.toIntOrNull() ?: 0, distanceKm = distance.toFloatOrNull() ?: 0f, notes = notes)); back() }, modifier = Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { Text("Save workout") } } } }

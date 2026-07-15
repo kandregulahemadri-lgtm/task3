@@ -1,0 +1,7 @@
+package com.example.fitnesstracker.ui.navigation
+import androidx.compose.runtime.Composable
+import androidx.navigation.compose.*
+import com.example.fitnesstracker.ui.screens.*
+import com.example.fitnesstracker.ui.viewmodel.*
+object Route { const val SPLASH="splash"; const val HOME="home"; const val ADD="add"; const val HISTORY="history"; const val STATS="stats"; const val BMI="bmi"; const val WATER="water"; const val PROFILE="profile"; const val SETTINGS="settings" }
+@Composable fun AppNavigation(fitness: FitnessViewModel, settings: SettingsViewModel) { val nav = rememberNavController(); NavHost(nav, Route.SPLASH) { composable(Route.SPLASH) { SplashScreen { nav.navigate(Route.HOME) { popUpTo(Route.SPLASH) { inclusive = true } } } }; composable(Route.HOME) { DashboardScreen(fitness, { nav.navigate(Route.ADD) }, { nav.navigate(Route.HISTORY) }, { nav.navigate(Route.STATS) }, { nav.navigate(Route.WATER) }, { nav.navigate(Route.BMI) }, { nav.navigate(Route.PROFILE) }, { nav.navigate(Route.SETTINGS) }) }; composable(Route.ADD) { WorkoutEditorScreen(fitness, nav::popBackStack) }; composable(Route.HISTORY) { HistoryScreen(fitness, nav::popBackStack) }; composable(Route.STATS) { StatisticsScreen(fitness, nav::popBackStack) }; composable(Route.WATER) { WaterScreen(fitness, nav::popBackStack) }; composable(Route.BMI) { BmiScreen(nav::popBackStack) }; composable(Route.PROFILE) { ProfileScreen(fitness, nav::popBackStack) }; composable(Route.SETTINGS) { SettingsScreen(fitness, settings, nav::popBackStack) } } }
